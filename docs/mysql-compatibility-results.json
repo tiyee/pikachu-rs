@@ -1,0 +1,2093 @@
+{
+  "date": "2026-11-06",
+  "delivery_archive_sha256": "8583421f8e77729bd8f7c39ba744a0268dd4485c9c4163f8716c9289ab2ed803",
+  "release_series": {
+    "gtid": "ON",
+    "checksum": "CRC32",
+    "requested_versions": [
+      "5.7.44",
+      "8.0.46",
+      "8.1.0",
+      "8.2.0",
+      "8.3.0",
+      "8.4.13",
+      "9.0.1",
+      "9.7.4"
+    ],
+    "complete": true,
+    "versions": [
+      {
+        "tag": "5.7.44",
+        "cases": [
+          {
+            "case": "startup_no_history",
+            "status": "pass"
+          },
+          {
+            "case": "single_insert",
+            "status": "pass"
+          },
+          {
+            "case": "multi_insert",
+            "status": "pass"
+          },
+          {
+            "case": "sparse_update",
+            "status": "pass"
+          },
+          {
+            "case": "explicit_null",
+            "status": "pass"
+          },
+          {
+            "case": "primary_key_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_delete",
+            "status": "pass"
+          },
+          {
+            "case": "zero_rows_and_duplicate_ignore",
+            "status": "pass"
+          },
+          {
+            "case": "commit",
+            "status": "pass"
+          },
+          {
+            "case": "rollback",
+            "status": "pass"
+          },
+          {
+            "case": "foreign_schema_and_table",
+            "status": "pass"
+          },
+          {
+            "case": "filter_and_fanout",
+            "status": "pass"
+          },
+          {
+            "case": "insert_select",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_insert",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_update",
+            "status": "pass"
+          },
+          {
+            "case": "replace_existing",
+            "status": "pass"
+          },
+          {
+            "case": "trigger_side_effect",
+            "status": "pass"
+          },
+          {
+            "case": "bulk_160_rows",
+            "status": "pass"
+          },
+          {
+            "case": "load_data_infile",
+            "status": "pass"
+          },
+          {
+            "case": "binlog_rotation",
+            "status": "pass"
+          },
+          {
+            "case": "decimal_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "typed_columns_and_text_key",
+            "status": "pass"
+          },
+          {
+            "case": "savepoint",
+            "status": "unsupported",
+            "detail": "exit code 1\nsubscribing to cdc_matrix from current position binlog.000003:4071 (MINIMAL)\nstopping replication; draining queued callbacks for up to 40s\npikachu-rs: DDL/statement encountered; stop and migrate the schema snapshot: SAVEPOINT `s1`",
+            "reason": "mysql-canal 2.1 rejects the SAVEPOINT query event"
+          },
+          {
+            "case": "restart_skips_committed_offline_import",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_alter",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_rename",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_truncate",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_drop",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_create_other_schema",
+            "status": "pass"
+          },
+          {
+            "case": "reject_full_row_image",
+            "status": "pass"
+          },
+          {
+            "case": "reject_missing_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_composite_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_oversized_transaction_atomically",
+            "status": "pass"
+          }
+        ],
+        "server": {
+          "version": "5.7.44-log",
+          "format": "ROW",
+          "image": "MINIMAL",
+          "gtid": "ON",
+          "checksum": "CRC32"
+        },
+        "mysql_image": "mysql@sha256:4bc6bc963e6d8443453676cae56536f4b8156d78bae03c0145cbe47c2aad73bb",
+        "seconds": 20.4
+      },
+      {
+        "tag": "8.0.46",
+        "cases": [
+          {
+            "case": "startup_no_history",
+            "status": "pass"
+          },
+          {
+            "case": "single_insert",
+            "status": "pass"
+          },
+          {
+            "case": "multi_insert",
+            "status": "pass"
+          },
+          {
+            "case": "sparse_update",
+            "status": "pass"
+          },
+          {
+            "case": "explicit_null",
+            "status": "pass"
+          },
+          {
+            "case": "primary_key_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_delete",
+            "status": "pass"
+          },
+          {
+            "case": "zero_rows_and_duplicate_ignore",
+            "status": "pass"
+          },
+          {
+            "case": "commit",
+            "status": "pass"
+          },
+          {
+            "case": "rollback",
+            "status": "pass"
+          },
+          {
+            "case": "foreign_schema_and_table",
+            "status": "pass"
+          },
+          {
+            "case": "filter_and_fanout",
+            "status": "pass"
+          },
+          {
+            "case": "insert_select",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_insert",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_update",
+            "status": "pass"
+          },
+          {
+            "case": "replace_existing",
+            "status": "pass"
+          },
+          {
+            "case": "trigger_side_effect",
+            "status": "pass"
+          },
+          {
+            "case": "bulk_160_rows",
+            "status": "pass"
+          },
+          {
+            "case": "load_data_infile",
+            "status": "pass"
+          },
+          {
+            "case": "binlog_rotation",
+            "status": "pass"
+          },
+          {
+            "case": "decimal_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "typed_columns_and_text_key",
+            "status": "pass"
+          },
+          {
+            "case": "savepoint",
+            "status": "unsupported",
+            "detail": "exit code 1\nsubscribing to cdc_matrix from current position binlog.000003:4509 (MINIMAL)\nstopping replication; draining queued callbacks for up to 40s\npikachu-rs: DDL/statement encountered; stop and migrate the schema snapshot: SAVEPOINT `s1`",
+            "reason": "mysql-canal 2.1 rejects the SAVEPOINT query event"
+          },
+          {
+            "case": "restart_skips_committed_offline_import",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_alter",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_rename",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_truncate",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_drop",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_create_other_schema",
+            "status": "pass"
+          },
+          {
+            "case": "reject_full_row_image",
+            "status": "pass"
+          },
+          {
+            "case": "reject_missing_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_composite_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_oversized_transaction_atomically",
+            "status": "pass"
+          }
+        ],
+        "server": {
+          "version": "8.0.46",
+          "format": "ROW",
+          "image": "MINIMAL",
+          "gtid": "ON",
+          "checksum": "CRC32"
+        },
+        "mysql_image": "mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+        "seconds": 23.2
+      },
+      {
+        "tag": "8.1.0",
+        "cases": [
+          {
+            "case": "startup_no_history",
+            "status": "pass"
+          },
+          {
+            "case": "single_insert",
+            "status": "pass"
+          },
+          {
+            "case": "multi_insert",
+            "status": "pass"
+          },
+          {
+            "case": "sparse_update",
+            "status": "pass"
+          },
+          {
+            "case": "explicit_null",
+            "status": "pass"
+          },
+          {
+            "case": "primary_key_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_delete",
+            "status": "pass"
+          },
+          {
+            "case": "zero_rows_and_duplicate_ignore",
+            "status": "pass"
+          },
+          {
+            "case": "commit",
+            "status": "pass"
+          },
+          {
+            "case": "rollback",
+            "status": "pass"
+          },
+          {
+            "case": "foreign_schema_and_table",
+            "status": "pass"
+          },
+          {
+            "case": "filter_and_fanout",
+            "status": "pass"
+          },
+          {
+            "case": "insert_select",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_insert",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_update",
+            "status": "pass"
+          },
+          {
+            "case": "replace_existing",
+            "status": "pass"
+          },
+          {
+            "case": "trigger_side_effect",
+            "status": "pass"
+          },
+          {
+            "case": "bulk_160_rows",
+            "status": "pass"
+          },
+          {
+            "case": "load_data_infile",
+            "status": "pass"
+          },
+          {
+            "case": "binlog_rotation",
+            "status": "pass"
+          },
+          {
+            "case": "decimal_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "typed_columns_and_text_key",
+            "status": "pass"
+          },
+          {
+            "case": "savepoint",
+            "status": "unsupported",
+            "detail": "exit code 1\nsubscribing to cdc_matrix from current position binlog.000003:4507 (MINIMAL)\nstopping replication; draining queued callbacks for up to 40s\npikachu-rs: DDL/statement encountered; stop and migrate the schema snapshot: SAVEPOINT `s1`",
+            "reason": "mysql-canal 2.1 rejects the SAVEPOINT query event"
+          },
+          {
+            "case": "restart_skips_committed_offline_import",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_alter",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_rename",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_truncate",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_drop",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_create_other_schema",
+            "status": "pass"
+          },
+          {
+            "case": "reject_full_row_image",
+            "status": "pass"
+          },
+          {
+            "case": "reject_missing_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_composite_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_oversized_transaction_atomically",
+            "status": "pass"
+          }
+        ],
+        "server": {
+          "version": "8.1.0",
+          "format": "ROW",
+          "image": "MINIMAL",
+          "gtid": "ON",
+          "checksum": "CRC32"
+        },
+        "mysql_image": "mysql@sha256:f61944ff3f2961363a4d22913b2ac581523273679d7e14dd26e8db8c9f571a7e",
+        "seconds": 23.7
+      },
+      {
+        "tag": "8.2.0",
+        "cases": [
+          {
+            "case": "startup_no_history",
+            "status": "pass"
+          },
+          {
+            "case": "single_insert",
+            "status": "pass"
+          },
+          {
+            "case": "multi_insert",
+            "status": "pass"
+          },
+          {
+            "case": "sparse_update",
+            "status": "pass"
+          },
+          {
+            "case": "explicit_null",
+            "status": "pass"
+          },
+          {
+            "case": "primary_key_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_delete",
+            "status": "pass"
+          },
+          {
+            "case": "zero_rows_and_duplicate_ignore",
+            "status": "pass"
+          },
+          {
+            "case": "commit",
+            "status": "pass"
+          },
+          {
+            "case": "rollback",
+            "status": "pass"
+          },
+          {
+            "case": "foreign_schema_and_table",
+            "status": "pass"
+          },
+          {
+            "case": "filter_and_fanout",
+            "status": "pass"
+          },
+          {
+            "case": "insert_select",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_insert",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_update",
+            "status": "pass"
+          },
+          {
+            "case": "replace_existing",
+            "status": "pass"
+          },
+          {
+            "case": "trigger_side_effect",
+            "status": "pass"
+          },
+          {
+            "case": "bulk_160_rows",
+            "status": "pass"
+          },
+          {
+            "case": "load_data_infile",
+            "status": "pass"
+          },
+          {
+            "case": "binlog_rotation",
+            "status": "pass"
+          },
+          {
+            "case": "decimal_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "typed_columns_and_text_key",
+            "status": "pass"
+          },
+          {
+            "case": "savepoint",
+            "status": "unsupported",
+            "detail": "exit code 1\nsubscribing to cdc_matrix from current position binlog.000003:4508 (MINIMAL)\nstopping replication; draining queued callbacks for up to 40s\npikachu-rs: DDL/statement encountered; stop and migrate the schema snapshot: SAVEPOINT `s1`",
+            "reason": "mysql-canal 2.1 rejects the SAVEPOINT query event"
+          },
+          {
+            "case": "restart_skips_committed_offline_import",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_alter",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_rename",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_truncate",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_drop",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_create_other_schema",
+            "status": "pass"
+          },
+          {
+            "case": "reject_full_row_image",
+            "status": "pass"
+          },
+          {
+            "case": "reject_missing_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_composite_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_oversized_transaction_atomically",
+            "status": "pass"
+          }
+        ],
+        "server": {
+          "version": "8.2.0",
+          "format": "ROW",
+          "image": "MINIMAL",
+          "gtid": "ON",
+          "checksum": "CRC32"
+        },
+        "mysql_image": "mysql@sha256:212fe73edca5df6ff14826d5eb975c914bfb91f82a2e923f9050568f99525da1",
+        "seconds": 23.7
+      },
+      {
+        "tag": "8.3.0",
+        "cases": [
+          {
+            "case": "startup_no_history",
+            "status": "pass"
+          },
+          {
+            "case": "single_insert",
+            "status": "pass"
+          },
+          {
+            "case": "multi_insert",
+            "status": "pass"
+          },
+          {
+            "case": "sparse_update",
+            "status": "pass"
+          },
+          {
+            "case": "explicit_null",
+            "status": "pass"
+          },
+          {
+            "case": "primary_key_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_delete",
+            "status": "pass"
+          },
+          {
+            "case": "zero_rows_and_duplicate_ignore",
+            "status": "pass"
+          },
+          {
+            "case": "commit",
+            "status": "pass"
+          },
+          {
+            "case": "rollback",
+            "status": "pass"
+          },
+          {
+            "case": "foreign_schema_and_table",
+            "status": "pass"
+          },
+          {
+            "case": "filter_and_fanout",
+            "status": "pass"
+          },
+          {
+            "case": "insert_select",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_insert",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_update",
+            "status": "pass"
+          },
+          {
+            "case": "replace_existing",
+            "status": "pass"
+          },
+          {
+            "case": "trigger_side_effect",
+            "status": "pass"
+          },
+          {
+            "case": "bulk_160_rows",
+            "status": "pass"
+          },
+          {
+            "case": "load_data_infile",
+            "status": "pass"
+          },
+          {
+            "case": "binlog_rotation",
+            "status": "pass"
+          },
+          {
+            "case": "decimal_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "typed_columns_and_text_key",
+            "status": "pass"
+          },
+          {
+            "case": "savepoint",
+            "status": "unsupported",
+            "detail": "exit code 1\nsubscribing to cdc_matrix from current position binlog.000003:4508 (MINIMAL)\nstopping replication; draining queued callbacks for up to 40s\npikachu-rs: DDL/statement encountered; stop and migrate the schema snapshot: SAVEPOINT `s1`",
+            "reason": "mysql-canal 2.1 rejects the SAVEPOINT query event"
+          },
+          {
+            "case": "restart_skips_committed_offline_import",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_alter",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_rename",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_truncate",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_drop",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_create_other_schema",
+            "status": "pass"
+          },
+          {
+            "case": "reject_full_row_image",
+            "status": "pass"
+          },
+          {
+            "case": "reject_missing_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_composite_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_oversized_transaction_atomically",
+            "status": "pass"
+          }
+        ],
+        "server": {
+          "version": "8.3.0",
+          "format": "ROW",
+          "image": "MINIMAL",
+          "gtid": "ON",
+          "checksum": "CRC32"
+        },
+        "mysql_image": "mysql@sha256:9de9d54fecee6253130e65154b930978b1fcc336bcc86dfd06e89b72a2588ebe",
+        "seconds": 23.0
+      },
+      {
+        "tag": "8.4.13",
+        "cases": [
+          {
+            "case": "startup_no_history",
+            "status": "pass"
+          },
+          {
+            "case": "single_insert",
+            "status": "pass"
+          },
+          {
+            "case": "multi_insert",
+            "status": "pass"
+          },
+          {
+            "case": "sparse_update",
+            "status": "pass"
+          },
+          {
+            "case": "explicit_null",
+            "status": "pass"
+          },
+          {
+            "case": "primary_key_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_delete",
+            "status": "pass"
+          },
+          {
+            "case": "zero_rows_and_duplicate_ignore",
+            "status": "pass"
+          },
+          {
+            "case": "commit",
+            "status": "pass"
+          },
+          {
+            "case": "rollback",
+            "status": "pass"
+          },
+          {
+            "case": "foreign_schema_and_table",
+            "status": "pass"
+          },
+          {
+            "case": "filter_and_fanout",
+            "status": "pass"
+          },
+          {
+            "case": "insert_select",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_insert",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_update",
+            "status": "pass"
+          },
+          {
+            "case": "replace_existing",
+            "status": "pass"
+          },
+          {
+            "case": "trigger_side_effect",
+            "status": "pass"
+          },
+          {
+            "case": "bulk_160_rows",
+            "status": "pass"
+          },
+          {
+            "case": "load_data_infile",
+            "status": "pass"
+          },
+          {
+            "case": "binlog_rotation",
+            "status": "pass"
+          },
+          {
+            "case": "decimal_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "typed_columns_and_text_key",
+            "status": "pass"
+          },
+          {
+            "case": "savepoint",
+            "status": "unsupported",
+            "detail": "exit code 1\nsubscribing to cdc_matrix from current position binlog.000003:4507 (MINIMAL)\nstopping replication; draining queued callbacks for up to 40s\npikachu-rs: DDL/statement encountered; stop and migrate the schema snapshot: SAVEPOINT `s1`",
+            "reason": "mysql-canal 2.1 rejects the SAVEPOINT query event"
+          },
+          {
+            "case": "restart_skips_committed_offline_import",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_alter",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_rename",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_truncate",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_drop",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_create_other_schema",
+            "status": "pass"
+          },
+          {
+            "case": "reject_full_row_image",
+            "status": "pass"
+          },
+          {
+            "case": "reject_missing_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_composite_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_oversized_transaction_atomically",
+            "status": "pass"
+          }
+        ],
+        "server": {
+          "version": "8.4.13",
+          "format": "ROW",
+          "image": "MINIMAL",
+          "gtid": "ON",
+          "checksum": "CRC32"
+        },
+        "mysql_image": "mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+        "seconds": 21.8
+      },
+      {
+        "tag": "9.0.1",
+        "cases": [
+          {
+            "case": "startup_no_history",
+            "status": "pass"
+          },
+          {
+            "case": "single_insert",
+            "status": "pass"
+          },
+          {
+            "case": "multi_insert",
+            "status": "pass"
+          },
+          {
+            "case": "sparse_update",
+            "status": "pass"
+          },
+          {
+            "case": "explicit_null",
+            "status": "pass"
+          },
+          {
+            "case": "primary_key_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_delete",
+            "status": "pass"
+          },
+          {
+            "case": "zero_rows_and_duplicate_ignore",
+            "status": "pass"
+          },
+          {
+            "case": "commit",
+            "status": "pass"
+          },
+          {
+            "case": "rollback",
+            "status": "pass"
+          },
+          {
+            "case": "foreign_schema_and_table",
+            "status": "pass"
+          },
+          {
+            "case": "filter_and_fanout",
+            "status": "pass"
+          },
+          {
+            "case": "insert_select",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_insert",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_update",
+            "status": "pass"
+          },
+          {
+            "case": "replace_existing",
+            "status": "pass"
+          },
+          {
+            "case": "trigger_side_effect",
+            "status": "pass"
+          },
+          {
+            "case": "bulk_160_rows",
+            "status": "pass"
+          },
+          {
+            "case": "load_data_infile",
+            "status": "pass"
+          },
+          {
+            "case": "binlog_rotation",
+            "status": "pass"
+          },
+          {
+            "case": "decimal_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "typed_columns_and_text_key",
+            "status": "pass"
+          },
+          {
+            "case": "savepoint",
+            "status": "unsupported",
+            "detail": "exit code 1\nsubscribing to cdc_matrix from current position binlog.000003:4507 (MINIMAL)\nstopping replication; draining queued callbacks for up to 40s\npikachu-rs: DDL/statement encountered; stop and migrate the schema snapshot: SAVEPOINT `s1`",
+            "reason": "mysql-canal 2.1 rejects the SAVEPOINT query event"
+          },
+          {
+            "case": "restart_skips_committed_offline_import",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_alter",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_rename",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_truncate",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_drop",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_create_other_schema",
+            "status": "pass"
+          },
+          {
+            "case": "reject_full_row_image",
+            "status": "pass"
+          },
+          {
+            "case": "reject_missing_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_composite_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_oversized_transaction_atomically",
+            "status": "pass"
+          }
+        ],
+        "server": {
+          "version": "9.0.1",
+          "format": "ROW",
+          "image": "MINIMAL",
+          "gtid": "ON",
+          "checksum": "CRC32"
+        },
+        "mysql_image": "mysql@sha256:92dc869678019f65d761155dacac660a904f6245bfe1b7997da0a73b2bfc68c9",
+        "seconds": 25.1
+      },
+      {
+        "tag": "9.7.4",
+        "cases": [
+          {
+            "case": "startup_no_history",
+            "status": "pass"
+          },
+          {
+            "case": "single_insert",
+            "status": "pass"
+          },
+          {
+            "case": "multi_insert",
+            "status": "pass"
+          },
+          {
+            "case": "sparse_update",
+            "status": "pass"
+          },
+          {
+            "case": "explicit_null",
+            "status": "pass"
+          },
+          {
+            "case": "primary_key_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_delete",
+            "status": "pass"
+          },
+          {
+            "case": "zero_rows_and_duplicate_ignore",
+            "status": "pass"
+          },
+          {
+            "case": "commit",
+            "status": "pass"
+          },
+          {
+            "case": "rollback",
+            "status": "pass"
+          },
+          {
+            "case": "foreign_schema_and_table",
+            "status": "pass"
+          },
+          {
+            "case": "filter_and_fanout",
+            "status": "pass"
+          },
+          {
+            "case": "insert_select",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_insert",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_update",
+            "status": "pass"
+          },
+          {
+            "case": "replace_existing",
+            "status": "pass"
+          },
+          {
+            "case": "trigger_side_effect",
+            "status": "pass"
+          },
+          {
+            "case": "bulk_160_rows",
+            "status": "pass"
+          },
+          {
+            "case": "load_data_infile",
+            "status": "pass"
+          },
+          {
+            "case": "binlog_rotation",
+            "status": "pass"
+          },
+          {
+            "case": "decimal_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "typed_columns_and_text_key",
+            "status": "pass"
+          },
+          {
+            "case": "savepoint",
+            "status": "unsupported",
+            "detail": "exit code 1\nsubscribing to cdc_matrix from current position binlog.000003:4509 (MINIMAL)\nstopping replication; draining queued callbacks for up to 40s\npikachu-rs: DDL/statement encountered; stop and migrate the schema snapshot: SAVEPOINT `s1`",
+            "reason": "mysql-canal 2.1 rejects the SAVEPOINT query event"
+          },
+          {
+            "case": "restart_skips_committed_offline_import",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_alter",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_rename",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_truncate",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_drop",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_create_other_schema",
+            "status": "pass"
+          },
+          {
+            "case": "reject_full_row_image",
+            "status": "pass"
+          },
+          {
+            "case": "reject_missing_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_composite_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_oversized_transaction_atomically",
+            "status": "pass"
+          }
+        ],
+        "server": {
+          "version": "9.7.4",
+          "format": "ROW",
+          "image": "MINIMAL",
+          "gtid": "ON",
+          "checksum": "CRC32"
+        },
+        "mysql_image": "mysql@sha256:df90258da46f6e7ff8574ff84f17618aba0765cac749928299c69fd4e7cb8ad8",
+        "seconds": 20.9
+      }
+    ],
+    "product_image_id": "sha256:1b8235c6ebedf6bc7a3026daf863920333b57a994808ad45d6c7b3e981f92e17"
+  },
+  "earlier_patches": {
+    "gtid": "OFF",
+    "checksum": "NONE",
+    "requested_versions": [
+      "5.7.22",
+      "8.0.11",
+      "8.0.28",
+      "8.4.0",
+      "9.7.0"
+    ],
+    "complete": true,
+    "versions": [
+      {
+        "tag": "5.7.22",
+        "cases": [
+          {
+            "case": "startup_no_history",
+            "status": "pass"
+          },
+          {
+            "case": "single_insert",
+            "status": "pass"
+          },
+          {
+            "case": "multi_insert",
+            "status": "pass"
+          },
+          {
+            "case": "sparse_update",
+            "status": "pass"
+          },
+          {
+            "case": "explicit_null",
+            "status": "pass"
+          },
+          {
+            "case": "primary_key_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_delete",
+            "status": "pass"
+          },
+          {
+            "case": "zero_rows_and_duplicate_ignore",
+            "status": "pass"
+          },
+          {
+            "case": "commit",
+            "status": "pass"
+          },
+          {
+            "case": "rollback",
+            "status": "pass"
+          },
+          {
+            "case": "foreign_schema_and_table",
+            "status": "pass"
+          },
+          {
+            "case": "filter_and_fanout",
+            "status": "pass"
+          },
+          {
+            "case": "insert_select",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_insert",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_update",
+            "status": "pass"
+          },
+          {
+            "case": "replace_existing",
+            "status": "pass"
+          },
+          {
+            "case": "trigger_side_effect",
+            "status": "pass"
+          },
+          {
+            "case": "bulk_160_rows",
+            "status": "pass"
+          },
+          {
+            "case": "load_data_infile",
+            "status": "pass"
+          },
+          {
+            "case": "binlog_rotation",
+            "status": "pass"
+          },
+          {
+            "case": "decimal_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "typed_columns_and_text_key",
+            "status": "pass"
+          },
+          {
+            "case": "savepoint",
+            "status": "unsupported",
+            "detail": "exit code 1\nsubscribing to cdc_matrix from current position binlog.000003:3895 (MINIMAL)\nstopping replication; draining queued callbacks for up to 40s\npikachu-rs: DDL/statement encountered; stop and migrate the schema snapshot: SAVEPOINT `s1`",
+            "reason": "mysql-canal 2.1 rejects the SAVEPOINT query event"
+          },
+          {
+            "case": "restart_skips_committed_offline_import",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_alter",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_rename",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_truncate",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_drop",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_create_other_schema",
+            "status": "pass"
+          },
+          {
+            "case": "reject_full_row_image",
+            "status": "pass"
+          },
+          {
+            "case": "reject_missing_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_composite_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_oversized_transaction_atomically",
+            "status": "pass"
+          }
+        ],
+        "server": {
+          "version": "5.7.22-log",
+          "format": "ROW",
+          "image": "MINIMAL",
+          "gtid": "OFF",
+          "checksum": "NONE"
+        },
+        "mysql_image": "mysql@sha256:aaba540cdd9313645d892f4f20573e8b42b30e5be71c054b7befed2f7da5f85b",
+        "seconds": 19.6
+      },
+      {
+        "tag": "8.0.11",
+        "cases": [
+          {
+            "case": "startup_no_history",
+            "status": "pass"
+          },
+          {
+            "case": "single_insert",
+            "status": "pass"
+          },
+          {
+            "case": "multi_insert",
+            "status": "pass"
+          },
+          {
+            "case": "sparse_update",
+            "status": "pass"
+          },
+          {
+            "case": "explicit_null",
+            "status": "pass"
+          },
+          {
+            "case": "primary_key_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_delete",
+            "status": "pass"
+          },
+          {
+            "case": "zero_rows_and_duplicate_ignore",
+            "status": "pass"
+          },
+          {
+            "case": "commit",
+            "status": "pass"
+          },
+          {
+            "case": "rollback",
+            "status": "pass"
+          },
+          {
+            "case": "foreign_schema_and_table",
+            "status": "pass"
+          },
+          {
+            "case": "filter_and_fanout",
+            "status": "pass"
+          },
+          {
+            "case": "insert_select",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_insert",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_update",
+            "status": "pass"
+          },
+          {
+            "case": "replace_existing",
+            "status": "pass"
+          },
+          {
+            "case": "trigger_side_effect",
+            "status": "pass"
+          },
+          {
+            "case": "bulk_160_rows",
+            "status": "pass"
+          },
+          {
+            "case": "load_data_infile",
+            "status": "pass"
+          },
+          {
+            "case": "binlog_rotation",
+            "status": "pass"
+          },
+          {
+            "case": "decimal_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "typed_columns_and_text_key",
+            "status": "pass"
+          },
+          {
+            "case": "savepoint",
+            "status": "unsupported",
+            "detail": "exit code 1\nsubscribing to cdc_matrix from current position binlog.000003:4247 (MINIMAL)\nstopping replication; draining queued callbacks for up to 40s\npikachu-rs: DDL/statement encountered; stop and migrate the schema snapshot: SAVEPOINT `s1`",
+            "reason": "mysql-canal 2.1 rejects the SAVEPOINT query event"
+          },
+          {
+            "case": "restart_skips_committed_offline_import",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_alter",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_rename",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_truncate",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_drop",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_create_other_schema",
+            "status": "pass"
+          },
+          {
+            "case": "reject_full_row_image",
+            "status": "pass"
+          },
+          {
+            "case": "reject_missing_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_composite_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_oversized_transaction_atomically",
+            "status": "pass"
+          }
+        ],
+        "server": {
+          "version": "8.0.11",
+          "format": "ROW",
+          "image": "MINIMAL",
+          "gtid": "OFF",
+          "checksum": "NONE"
+        },
+        "mysql_image": "mysql@sha256:ffa442557c7a350939d9cd531f77d6cbb98e868aeb4a328289e0e5469101c20e",
+        "seconds": 22.8
+      },
+      {
+        "tag": "8.0.28",
+        "cases": [
+          {
+            "case": "startup_no_history",
+            "status": "pass"
+          },
+          {
+            "case": "single_insert",
+            "status": "pass"
+          },
+          {
+            "case": "multi_insert",
+            "status": "pass"
+          },
+          {
+            "case": "sparse_update",
+            "status": "pass"
+          },
+          {
+            "case": "explicit_null",
+            "status": "pass"
+          },
+          {
+            "case": "primary_key_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_delete",
+            "status": "pass"
+          },
+          {
+            "case": "zero_rows_and_duplicate_ignore",
+            "status": "pass"
+          },
+          {
+            "case": "commit",
+            "status": "pass"
+          },
+          {
+            "case": "rollback",
+            "status": "pass"
+          },
+          {
+            "case": "foreign_schema_and_table",
+            "status": "pass"
+          },
+          {
+            "case": "filter_and_fanout",
+            "status": "pass"
+          },
+          {
+            "case": "insert_select",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_insert",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_update",
+            "status": "pass"
+          },
+          {
+            "case": "replace_existing",
+            "status": "pass"
+          },
+          {
+            "case": "trigger_side_effect",
+            "status": "pass"
+          },
+          {
+            "case": "bulk_160_rows",
+            "status": "pass"
+          },
+          {
+            "case": "load_data_infile",
+            "status": "pass"
+          },
+          {
+            "case": "binlog_rotation",
+            "status": "pass"
+          },
+          {
+            "case": "decimal_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "typed_columns_and_text_key",
+            "status": "pass"
+          },
+          {
+            "case": "savepoint",
+            "status": "unsupported",
+            "detail": "exit code 1\nsubscribing to cdc_matrix from current position binlog.000003:4330 (MINIMAL)\nstopping replication; draining queued callbacks for up to 40s\npikachu-rs: DDL/statement encountered; stop and migrate the schema snapshot: SAVEPOINT `s1`",
+            "reason": "mysql-canal 2.1 rejects the SAVEPOINT query event"
+          },
+          {
+            "case": "restart_skips_committed_offline_import",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_alter",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_rename",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_truncate",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_drop",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_create_other_schema",
+            "status": "pass"
+          },
+          {
+            "case": "reject_full_row_image",
+            "status": "pass"
+          },
+          {
+            "case": "reject_missing_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_composite_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_oversized_transaction_atomically",
+            "status": "pass"
+          }
+        ],
+        "server": {
+          "version": "8.0.28",
+          "format": "ROW",
+          "image": "MINIMAL",
+          "gtid": "OFF",
+          "checksum": "NONE"
+        },
+        "mysql_image": "mysql@sha256:fc77d54cacef90ad3d75964837fad0f2a9a368b69e7d799665a3f4e90e600c2d",
+        "seconds": 23.9
+      },
+      {
+        "tag": "8.4.0",
+        "cases": [
+          {
+            "case": "startup_no_history",
+            "status": "pass"
+          },
+          {
+            "case": "single_insert",
+            "status": "pass"
+          },
+          {
+            "case": "multi_insert",
+            "status": "pass"
+          },
+          {
+            "case": "sparse_update",
+            "status": "pass"
+          },
+          {
+            "case": "explicit_null",
+            "status": "pass"
+          },
+          {
+            "case": "primary_key_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_delete",
+            "status": "pass"
+          },
+          {
+            "case": "zero_rows_and_duplicate_ignore",
+            "status": "pass"
+          },
+          {
+            "case": "commit",
+            "status": "pass"
+          },
+          {
+            "case": "rollback",
+            "status": "pass"
+          },
+          {
+            "case": "foreign_schema_and_table",
+            "status": "pass"
+          },
+          {
+            "case": "filter_and_fanout",
+            "status": "pass"
+          },
+          {
+            "case": "insert_select",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_insert",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_update",
+            "status": "pass"
+          },
+          {
+            "case": "replace_existing",
+            "status": "pass"
+          },
+          {
+            "case": "trigger_side_effect",
+            "status": "pass"
+          },
+          {
+            "case": "bulk_160_rows",
+            "status": "pass"
+          },
+          {
+            "case": "load_data_infile",
+            "status": "pass"
+          },
+          {
+            "case": "binlog_rotation",
+            "status": "pass"
+          },
+          {
+            "case": "decimal_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "typed_columns_and_text_key",
+            "status": "pass"
+          },
+          {
+            "case": "savepoint",
+            "status": "unsupported",
+            "detail": "exit code 1\nsubscribing to cdc_matrix from current position binlog.000003:4331 (MINIMAL)\nstopping replication; draining queued callbacks for up to 40s\npikachu-rs: DDL/statement encountered; stop and migrate the schema snapshot: SAVEPOINT `s1`",
+            "reason": "mysql-canal 2.1 rejects the SAVEPOINT query event"
+          },
+          {
+            "case": "restart_skips_committed_offline_import",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_alter",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_rename",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_truncate",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_drop",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_create_other_schema",
+            "status": "pass"
+          },
+          {
+            "case": "reject_full_row_image",
+            "status": "pass"
+          },
+          {
+            "case": "reject_missing_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_composite_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_oversized_transaction_atomically",
+            "status": "pass"
+          }
+        ],
+        "server": {
+          "version": "8.4.0",
+          "format": "ROW",
+          "image": "MINIMAL",
+          "gtid": "OFF",
+          "checksum": "NONE"
+        },
+        "mysql_image": "mysql@sha256:dab7049abafe3a0e12cbe5e49050cf149881c0cd9665c289e5808b9dad39c9e0",
+        "seconds": 27.1
+      },
+      {
+        "tag": "9.7.0",
+        "cases": [
+          {
+            "case": "startup_no_history",
+            "status": "pass"
+          },
+          {
+            "case": "single_insert",
+            "status": "pass"
+          },
+          {
+            "case": "multi_insert",
+            "status": "pass"
+          },
+          {
+            "case": "sparse_update",
+            "status": "pass"
+          },
+          {
+            "case": "explicit_null",
+            "status": "pass"
+          },
+          {
+            "case": "primary_key_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_update",
+            "status": "pass"
+          },
+          {
+            "case": "multi_delete",
+            "status": "pass"
+          },
+          {
+            "case": "zero_rows_and_duplicate_ignore",
+            "status": "pass"
+          },
+          {
+            "case": "commit",
+            "status": "pass"
+          },
+          {
+            "case": "rollback",
+            "status": "pass"
+          },
+          {
+            "case": "foreign_schema_and_table",
+            "status": "pass"
+          },
+          {
+            "case": "filter_and_fanout",
+            "status": "pass"
+          },
+          {
+            "case": "insert_select",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_insert",
+            "status": "pass"
+          },
+          {
+            "case": "upsert_update",
+            "status": "pass"
+          },
+          {
+            "case": "replace_existing",
+            "status": "pass"
+          },
+          {
+            "case": "trigger_side_effect",
+            "status": "pass"
+          },
+          {
+            "case": "bulk_160_rows",
+            "status": "pass"
+          },
+          {
+            "case": "load_data_infile",
+            "status": "pass"
+          },
+          {
+            "case": "binlog_rotation",
+            "status": "pass"
+          },
+          {
+            "case": "decimal_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "typed_columns_and_text_key",
+            "status": "pass"
+          },
+          {
+            "case": "savepoint",
+            "status": "unsupported",
+            "detail": "exit code 1\nsubscribing to cdc_matrix from current position binlog.000003:4329 (MINIMAL)\nstopping replication; draining queued callbacks for up to 40s\npikachu-rs: DDL/statement encountered; stop and migrate the schema snapshot: SAVEPOINT `s1`",
+            "reason": "mysql-canal 2.1 rejects the SAVEPOINT query event"
+          },
+          {
+            "case": "restart_skips_committed_offline_import",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_alter",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_rename",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_truncate",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_drop",
+            "status": "pass"
+          },
+          {
+            "case": "ddl_create_other_schema",
+            "status": "pass"
+          },
+          {
+            "case": "reject_full_row_image",
+            "status": "pass"
+          },
+          {
+            "case": "reject_missing_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_composite_primary_key",
+            "status": "pass"
+          },
+          {
+            "case": "reject_oversized_transaction_atomically",
+            "status": "pass"
+          }
+        ],
+        "server": {
+          "version": "9.7.0",
+          "format": "ROW",
+          "image": "MINIMAL",
+          "gtid": "OFF",
+          "checksum": "NONE"
+        },
+        "mysql_image": "mysql@sha256:c11782aa2a96624c1efc121768641d96954faa136d6aa82751b032d8c426ffbc",
+        "seconds": 23.5
+      }
+    ],
+    "product_image_id": "sha256:1b8235c6ebedf6bc7a3026daf863920333b57a994808ad45d6c7b3e981f92e17"
+  },
+  "savepoint_reproductions": [
+    {
+      "server": "5.7.44-log",
+      "committed_rows": "151\tkeep",
+      "webhook_count": 0,
+      "exit_code": 1,
+      "diagnostic": "subscribing to cdc_matrix from current position binlog.000003:4071 (MINIMAL)\nstopping replication; draining queued callbacks for up to 40s\npikachu-rs: DDL/statement encountered; stop and migrate the schema snapshot: SAVEPOINT `s1`",
+      "events": [
+        {
+          "position": "4071",
+          "type": "Gtid",
+          "info": "SET @@SESSION.GTID_NEXT= '82b30eab-d9d6-11f1-b7e3-22356efe3296:21'"
+        },
+        {
+          "position": "4136",
+          "type": "Query",
+          "info": "BEGIN"
+        },
+        {
+          "position": "4214",
+          "type": "Table_map",
+          "info": "table_id: 117 (cdc_matrix.items)"
+        },
+        {
+          "position": "4272",
+          "type": "Write_rows",
+          "info": "table_id: 117 flags: STMT_END_F"
+        },
+        {
+          "position": "4326",
+          "type": "Query",
+          "info": "SAVEPOINT `s1`"
+        },
+        {
+          "position": "4413",
+          "type": "Xid",
+          "info": "COMMIT /* xid=55 */"
+        }
+      ]
+    },
+    {
+      "server": "9.7.4",
+      "committed_rows": "151\tkeep",
+      "webhook_count": 0,
+      "exit_code": 1,
+      "diagnostic": "subscribing to cdc_matrix from current position binlog.000003:4507 (MINIMAL)\nstopping replication; draining queued callbacks for up to 40s\npikachu-rs: DDL/statement encountered; stop and migrate the schema snapshot: SAVEPOINT `s1`",
+      "events": [
+        {
+          "position": "4507",
+          "type": "Gtid",
+          "info": "SET @@SESSION.GTID_NEXT= '89452328-d9d6-11f1-8b06-aede7daf9c3b:21'"
+        },
+        {
+          "position": "4586",
+          "type": "Query",
+          "info": "BEGIN"
+        },
+        {
+          "position": "4667",
+          "type": "Table_map",
+          "info": "table_id: 120 (cdc_matrix.items)"
+        },
+        {
+          "position": "4733",
+          "type": "Write_rows",
+          "info": "table_id: 120 flags: STMT_END_F USE_SQL_FOREIGN_KEY_F"
+        },
+        {
+          "position": "4787",
+          "type": "Query",
+          "info": "SAVEPOINT `s1`"
+        },
+        {
+          "position": "4877",
+          "type": "Xid",
+          "info": "COMMIT /* xid=59 */"
+        }
+      ]
+    }
+  ]
+}

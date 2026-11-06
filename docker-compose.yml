@@ -1,0 +1,25 @@
+services:
+  pikachu:
+    image: ${PIKACHU_IMAGE:-pikachu-rs:local}
+    build: .
+    restart: unless-stopped
+    stop_grace_period: 2m
+    environment:
+      MYSQL_URL: ${MYSQL_URL:?Set MYSQL_URL to the MySQL connection URL}
+    ports:
+      - "127.0.0.1:8080:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - type: bind
+        source: ./config.yaml
+        target: /app/config.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./tasks.yaml
+        target: /app/tasks.yaml
+        read_only: true
+        bind:
+          create_host_path: false

@@ -1,0 +1,26 @@
+database:
+  # 例：mysql://cdc:password@mysql.internal:3306。实际连接串由环境变量提供。
+  url_env: MYSQL_URL
+  database: app
+  server_id: 901001
+  connect_timeout: 10s
+  read_timeout: 90s
+  max_transaction_bytes: 67108864
+  # tls_ca: /run/secrets/mysql-ca.pem
+
+# 回调使用绝对 URL 时可省略 callback_host。
+callback_host: http://host.docker.internal:3000
+
+dispatcher:
+  worker_count: 4
+  queue_size: 256
+  timeout: 10s
+  max_retries: 3
+  retry_base_delay: 1s
+  retry_max_delay: 15s
+  shutdown_timeout: 40s
+
+server:
+  enabled: true
+  port: 8080
+  path: /health

@@ -1,0 +1,6 @@
+tasks:
+  - task_id: user_monitor
+    name: 用户变更通知
+    table_name: users
+    events: [insert, update, delete]
+    callback_url: /webhook/users

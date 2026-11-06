@@ -1,0 +1,18 @@
+name: MySQL compatibility
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t pikachu-rs:matrix .
+      - name: Test every native mysql-canal series
+        run: python3 tests/mysql_matrix.py --image pikachu-rs:matrix --output "$RUNNER_TEMP/mysql-matrix.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mysql-compatibility
+          path: ${{ runner.temp }}/mysql-matrix.json
