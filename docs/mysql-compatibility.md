@@ -1,8 +1,14 @@
 # MySQL 兼容性实测 · pikachu-rs 0.2.0
 
+## mysql-canal 2.2.1 升级回归
+
+2026-11-19，在 Linux/amd64 上从当前源码构建 Docker 镜像。MySQL 5.7.44 和 26.10.0 均使用 ROW、MINIMAL、GTID ON 和 CRC32，各通过 35/35 项，覆盖保存点回滚、停机导入、主键更新和显式 NULL。MySQL 8.4.13 另行通过 HTTP 重试与耗尽重试后继续投递的冒烟测试。[两组矩阵的逐项结果与镜像摘要](mysql-compatibility-results-2.2.1.json)
+
+## mysql-canal 2.2.0 完整矩阵
+
 2026-11-06，使用 Linux/amd64 Docker 镜像、crates.io 的 `mysql-canal 2.2.0` 和官方 MySQL Community Server 实测。9 条原生发行系列、14 个具体版本共运行 15 组配置，每组 35 个场景，**525 项符合预期，0 项跳过**。其中 MySQL 26.10.0 分别在开启和关闭 GTID 的配置下通过全部用例。[逐项结果、镜像摘要和保存点取证](mysql-compatibility-results-2.2.0.json)
 
-## 版本矩阵
+### 版本矩阵
 
 版本取自 `SELECT VERSION()`。每组均核实服务端采用 ROW、MINIMAL 及指定的 GTID 和校验和设置。订阅账号与写入测试数据的账号分离，接收端对每次 webhook 返回 HTTP 204。支持的 MySQL 26 系列以 2.2.0 注册的 **26.10** 为界。[上游默认版本注册表](https://github.com/tiyee/mysql-cdc-rs/blob/v2.2.0/crates/mysql-canal/src/protocol/mysql/version.rs)
 
@@ -24,7 +30,7 @@
 | 8.4.0 | OFF | NONE | 35/35 |
 | 9.7.0 | OFF | NONE | 35/35 |
 
-## 验证了什么
+### 验证了什么
 
 - **写入与投递**　断言 INSERT、UPDATE、DELETE、UPSERT、REPLACE、触发器、160 行批量写入、服务端 LOAD DATA INFILE、跨库过滤、同表多任务和 binlog 轮转的回调。
 - **MINIMAL 载荷**　显式 NULL 与缺失列分别校验，同时覆盖主键更新、大整数、精确 DECIMAL、文本主键、utf8mb4、二进制、日期时间、JSON 等字段。

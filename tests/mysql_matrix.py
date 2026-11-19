@@ -12,7 +12,7 @@ import uuid
 from mysql_boundaries import run_boundaries
 from mysql_operations import SETUP_SQL, TASKS_YAML, run_operations
 
-# One pinned server per default mysql-canal 2.2.0 VersionRegistry entry.
+# One pinned server per default mysql-canal 2.2.1 VersionRegistry entry.
 VERSIONS = ("5.7.44", "8.0.46", "8.1.0", "8.2.0", "8.3.0", "8.4.13",
             "9.0.1", "9.7.4", "26.10.0")
 HERE = Path(__file__).resolve().parent

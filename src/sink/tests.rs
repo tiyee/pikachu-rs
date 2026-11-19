@@ -180,7 +180,10 @@ async fn retries_without_redirecting_fans_out_and_continues_after_exhaustion() {
     assert_ne!(key(0), key(2));
     assert_eq!(key(0), key(1));
     assert_eq!(key(2), key(3));
-    assert_eq!(key(0).len(), 64);
+    assert_eq!(
+        key(0),
+        "3d085dfb707784a74a9b48cd1b4bd8c3e142188bcf2d844a95c7b125822304ae"
+    );
     assert!(requests
         .iter()
         .all(|r| r.2 == requests[0].2 && r.1["content-type"] == "application/json"));

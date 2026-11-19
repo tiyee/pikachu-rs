@@ -1,6 +1,6 @@
 # pikachu-rs
 
-从 MySQL 的 ROW binlog 读取已提交的行变更，按表名和事件类型向 HTTP(S) webhook 发送 JSON。使用 `mysql-canal 2.2.0` 的 MINIMAL 解码器。首次启动和每次重启都从 MySQL 当时的提交位置开始，停机期间的数据导入会跳过。
+从 MySQL 的 ROW binlog 读取已提交的行变更，按表名和事件类型向 HTTP(S) webhook 发送 JSON。使用 `mysql-canal 2.2.1` 的 MINIMAL 解码器。首次启动和每次重启都从 MySQL 当时的提交位置开始，停机期间的数据导入会跳过。
 
 ## 准备 MySQL
 
@@ -26,7 +26,7 @@ GRANT REPLICATION SLAVE, REPLICATION CLIENT, RELOAD ON *.* TO 'cdc'@'10.0.0.21';
 
 每次启动都会通过短暂的全局读锁同时获取表结构与当前提交位点，因此需要 `RELOAD`，并可能短暂阻塞写入。遇到 DDL、失效的复制连接或无法解码的事件时进程报错退出。Compose 的 `unless-stopped` 策略会在异常退出后重启服务，重启同样从新的当前位置开始。安排表结构变更或批量导入时，可先停止消费者，操作完成后再启动；这段时间的所有变更都会跳过。
 
-本版使用 `mysql-canal 2.2.0` 的默认适配器，覆盖 MySQL 5.7、8.0–8.4、9.0、9.7 和 **26.10**。普通 InnoDB 保存点事务提交后，只投递最终保留的行。若源库在 binlog 中保留了显式 `ROLLBACK TO` 语句，消费者仍会在交付该事务前退出。详见[实测版本与操作矩阵](docs/mysql-compatibility.md)和[保存点问题记录](docs/mysql-canal-issues.md)。
+本版使用 `mysql-canal 2.2.1` 的默认适配器，覆盖 MySQL 5.7、8.0–8.4、9.0、9.7 和 **26.10**。普通 InnoDB 保存点事务提交后，只投递最终保留的行。若源库在 binlog 中保留了显式 `ROLLBACK TO` 语句，消费者仍会在交付该事务前退出。详见[实测版本与操作矩阵](docs/mysql-compatibility.md)和[保存点问题记录](docs/mysql-canal-issues.md)。
 
 ## Docker 部署
 

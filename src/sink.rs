@@ -1,5 +1,6 @@
 use std::{
     collections::HashMap,
+    fmt::Write,
     io::{self, Read},
     sync::{
         atomic::Ordering::{Acquire, Relaxed},
@@ -165,7 +166,12 @@ fn idempotency_key(state: &State, row_index: usize, task_id: &str) -> String {
     }
     hash.update(state.position.to_be_bytes());
     hash.update((row_index as u64).to_be_bytes());
-    format!("{:x}", hash.finalize())
+    let digest = hash.finalize();
+    let mut key = String::with_capacity(digest.len() * 2);
+    for byte in digest {
+        write!(key, "{byte:02x}").expect("writing to a String cannot fail");
+    }
+    key
 }
 
 fn deliver(

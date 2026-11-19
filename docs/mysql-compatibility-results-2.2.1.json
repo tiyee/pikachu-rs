@@ -1,0 +1,320 @@
+{
+  "gtid": "ON",
+  "checksum": "CRC32",
+  "requested_versions": [
+    "26.10.0",
+    "5.7.44"
+  ],
+  "complete": true,
+  "versions": [
+    {
+      "tag": "26.10.0",
+      "cases": [
+        {
+          "case": "startup_no_history",
+          "status": "pass"
+        },
+        {
+          "case": "single_insert",
+          "status": "pass"
+        },
+        {
+          "case": "multi_insert",
+          "status": "pass"
+        },
+        {
+          "case": "sparse_update",
+          "status": "pass"
+        },
+        {
+          "case": "explicit_null",
+          "status": "pass"
+        },
+        {
+          "case": "primary_key_update",
+          "status": "pass"
+        },
+        {
+          "case": "multi_update",
+          "status": "pass"
+        },
+        {
+          "case": "multi_delete",
+          "status": "pass"
+        },
+        {
+          "case": "zero_rows_and_duplicate_ignore",
+          "status": "pass"
+        },
+        {
+          "case": "commit",
+          "status": "pass"
+        },
+        {
+          "case": "rollback",
+          "status": "pass"
+        },
+        {
+          "case": "foreign_schema_and_table",
+          "status": "pass"
+        },
+        {
+          "case": "filter_and_fanout",
+          "status": "pass"
+        },
+        {
+          "case": "insert_select",
+          "status": "pass"
+        },
+        {
+          "case": "upsert_insert",
+          "status": "pass"
+        },
+        {
+          "case": "upsert_update",
+          "status": "pass"
+        },
+        {
+          "case": "replace_existing",
+          "status": "pass"
+        },
+        {
+          "case": "trigger_side_effect",
+          "status": "pass"
+        },
+        {
+          "case": "bulk_160_rows",
+          "status": "pass"
+        },
+        {
+          "case": "load_data_infile",
+          "status": "pass"
+        },
+        {
+          "case": "binlog_rotation",
+          "status": "pass"
+        },
+        {
+          "case": "decimal_primary_key",
+          "status": "pass"
+        },
+        {
+          "case": "typed_columns_and_text_key",
+          "status": "pass"
+        },
+        {
+          "case": "savepoint_nested_release",
+          "status": "pass"
+        },
+        {
+          "case": "savepoint",
+          "status": "pass"
+        },
+        {
+          "case": "restart_skips_committed_offline_import",
+          "status": "pass"
+        },
+        {
+          "case": "ddl_alter",
+          "status": "pass"
+        },
+        {
+          "case": "ddl_rename",
+          "status": "pass"
+        },
+        {
+          "case": "ddl_truncate",
+          "status": "pass"
+        },
+        {
+          "case": "ddl_drop",
+          "status": "pass"
+        },
+        {
+          "case": "ddl_create_other_schema",
+          "status": "pass"
+        },
+        {
+          "case": "reject_full_row_image",
+          "status": "pass"
+        },
+        {
+          "case": "reject_missing_primary_key",
+          "status": "pass"
+        },
+        {
+          "case": "reject_composite_primary_key",
+          "status": "pass"
+        },
+        {
+          "case": "reject_oversized_transaction_atomically",
+          "status": "pass"
+        }
+      ],
+      "server": {
+        "version": "26.10.0",
+        "format": "ROW",
+        "image": "MINIMAL",
+        "gtid": "ON",
+        "checksum": "CRC32"
+      },
+      "mysql_image": "mysql@sha256:3819b2b23835c4a73c8b022fafc33c8095c0f81c929a8b7a84613d2fba6c52f5",
+      "seconds": 21.3
+    },
+    {
+      "tag": "5.7.44",
+      "cases": [
+        {
+          "case": "startup_no_history",
+          "status": "pass"
+        },
+        {
+          "case": "single_insert",
+          "status": "pass"
+        },
+        {
+          "case": "multi_insert",
+          "status": "pass"
+        },
+        {
+          "case": "sparse_update",
+          "status": "pass"
+        },
+        {
+          "case": "explicit_null",
+          "status": "pass"
+        },
+        {
+          "case": "primary_key_update",
+          "status": "pass"
+        },
+        {
+          "case": "multi_update",
+          "status": "pass"
+        },
+        {
+          "case": "multi_delete",
+          "status": "pass"
+        },
+        {
+          "case": "zero_rows_and_duplicate_ignore",
+          "status": "pass"
+        },
+        {
+          "case": "commit",
+          "status": "pass"
+        },
+        {
+          "case": "rollback",
+          "status": "pass"
+        },
+        {
+          "case": "foreign_schema_and_table",
+          "status": "pass"
+        },
+        {
+          "case": "filter_and_fanout",
+          "status": "pass"
+        },
+        {
+          "case": "insert_select",
+          "status": "pass"
+        },
+        {
+          "case": "upsert_insert",
+          "status": "pass"
+        },
+        {
+          "case": "upsert_update",
+          "status": "pass"
+        },
+        {
+          "case": "replace_existing",
+          "status": "pass"
+        },
+        {
+          "case": "trigger_side_effect",
+          "status": "pass"
+        },
+        {
+          "case": "bulk_160_rows",
+          "status": "pass"
+        },
+        {
+          "case": "load_data_infile",
+          "status": "pass"
+        },
+        {
+          "case": "binlog_rotation",
+          "status": "pass"
+        },
+        {
+          "case": "decimal_primary_key",
+          "status": "pass"
+        },
+        {
+          "case": "typed_columns_and_text_key",
+          "status": "pass"
+        },
+        {
+          "case": "savepoint_nested_release",
+          "status": "pass"
+        },
+        {
+          "case": "savepoint",
+          "status": "pass"
+        },
+        {
+          "case": "restart_skips_committed_offline_import",
+          "status": "pass"
+        },
+        {
+          "case": "ddl_alter",
+          "status": "pass"
+        },
+        {
+          "case": "ddl_rename",
+          "status": "pass"
+        },
+        {
+          "case": "ddl_truncate",
+          "status": "pass"
+        },
+        {
+          "case": "ddl_drop",
+          "status": "pass"
+        },
+        {
+          "case": "ddl_create_other_schema",
+          "status": "pass"
+        },
+        {
+          "case": "reject_full_row_image",
+          "status": "pass"
+        },
+        {
+          "case": "reject_missing_primary_key",
+          "status": "pass"
+        },
+        {
+          "case": "reject_composite_primary_key",
+          "status": "pass"
+        },
+        {
+          "case": "reject_oversized_transaction_atomically",
+          "status": "pass"
+        }
+      ],
+      "server": {
+        "version": "5.7.44-log",
+        "format": "ROW",
+        "image": "MINIMAL",
+        "gtid": "ON",
+        "checksum": "CRC32"
+      },
+      "mysql_image": "mysql@sha256:4bc6bc963e6d8443453676cae56536f4b8156d78bae03c0145cbe47c2aad73bb",
+      "seconds": 20.8
+    }
+  ],
+  "product_image_id": "sha256:96844b10f99d3f9835c8a19236d2e38aff347912f6a54b609d64482ec4ecf6c6"
+}
