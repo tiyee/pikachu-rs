@@ -68,7 +68,7 @@ docker compose stop pikachu && \
 版本发布后，Linux/amd64 主机可以直接拉取镜像。按上文准备好两个 YAML 和 `MYSQL_URL`，在 Compose 目录为 `PIKACHU_IMAGE` 指定版本号即可启动：
 
 ```sh
-export PIKACHU_IMAGE=ghcr.io/tiyee/pikachu-rs:0.2.0
+export PIKACHU_IMAGE=ghcr.io/tiyee/pikachu-rs:v0.2.0
 docker compose up -d --no-build --pull always pikachu
 curl -fsS http://127.0.0.1:8080/health
 ```
@@ -84,7 +84,9 @@ git tag v0.2.0
 git push origin v0.2.0
 ```
 
-普通分支和 PR 执行测试。推送新版本标签时，CI 构建镜像并运行 Rust 测试、配置校验、MySQL 8.4 冒烟测试和 MySQL 26.10 实库用例。通过后，独立发布任务加载同一次构建的镜像归档，通过内置 `GITHUB_TOKEN` 推送到 `ghcr.io/<owner>/<repo>:<版本号>`。只有发布任务申请 `packages: write` 权限。离线部署可下载同次运行的 `pikachu-rs-linux-amd64` 构件。[工作流](.github/workflows/ci.yml)
+日常开发时，可在 GitHub Actions 的 [CI 工作流](.github/workflows/ci.yml) 中选择 **Run workflow** 手动运行 Rust 测试。只有推送新的 `v主版本.次版本.补丁版本` 标签才会自动触发[发布工作流](.github/workflows/release.yml)，三个版本段均须为十进制数字。发布工作流先调用 CI 运行 Rust 测试，再构建 Linux/amd64 镜像，校验镜像版本和配置，并运行 MySQL 8.4 冒烟测试和 MySQL 26.10 实库用例。
+
+测试通过后，发布任务将同一镜像推送到 GHCR，使用完整 Git 标签并更新 `latest`。例如，发布 `v0.2.0` 会推送 `ghcr.io/tiyee/pikachu-rs:v0.2.0` 和 `ghcr.io/tiyee/pikachu-rs:latest`。只有推送任务申请 `packages: write` 权限。离线部署可下载同次运行的 `pikachu-rs-linux-amd64` 构件。
 
 ### 离线部署
 
@@ -154,7 +156,7 @@ export MYSQL_URL='mysql://cdc:replace-me@127.0.0.1:3306'
 
 ## 验证
 
-`cargo test --locked` 运行本地测试。实库复测命令和逐版本结果见[兼容性报告](docs/mysql-compatibility.md)。Linux CI 从 Dockerfile 构建镜像，分别运行 8.4 的 HTTP 重试冒烟测试和 26.10 的 CDC 操作与边界测试。
+`cargo test --locked` 运行本地测试。发布工作流使用待发布镜像运行 MySQL 8.4 的 HTTP 重试冒烟测试和 26.10 的 CDC 操作与边界测试。实库复测命令和逐版本结果见[兼容性报告](docs/mysql-compatibility.md)。
 
 如需本地运行相同的端到端用例，准备一个允许创建临时库的独占 MySQL 测试实例，按上文配置 MINIMAL。测试通过 `SMOKE_MYSQL` 指定的客户端执行 SQL，通过 `MYSQL_URL` 建立复制连接，结束时删除测试创建的库。
 
