@@ -68,7 +68,7 @@ docker compose stop pikachu && \
 版本发布后，Linux/amd64 主机可以直接拉取镜像。按上文准备好两个 YAML 和 `MYSQL_URL`，在 Compose 目录为 `PIKACHU_IMAGE` 指定版本号即可启动：
 
 ```sh
-export PIKACHU_IMAGE=ghcr.io/tiyee/pikachu-rs:v0.2.0
+export PIKACHU_IMAGE=ghcr.io/tiyee/pikachu-rs:v1.0.0
 docker compose up -d --no-build --pull always pikachu
 curl -fsS http://127.0.0.1:8080/health
 ```
@@ -77,16 +77,16 @@ GHCR 首次创建的包默认为私有。私有包需要先以有读取权限的
 
 ### 发布新版本
 
-将源码和工作流提交到 GitHub 后，在要发布的提交上推送与 `Cargo.toml` 中版本对应的 Git 标签。例如发布 `0.2.0`：
+将源码和工作流提交到 GitHub 后，在要发布的提交上推送与 `Cargo.toml` 中版本对应的 Git 标签。例如发布 `1.0.0`：
 
 ```sh
-git tag v0.2.0
-git push origin v0.2.0
+git tag v1.0.0
+git push origin v1.0.0
 ```
 
 日常开发时，可在 GitHub Actions 的 [CI 工作流](.github/workflows/ci.yml) 中选择 **Run workflow** 手动运行 Rust 测试。只有推送新的 `v主版本.次版本.补丁版本` 标签才会自动触发[发布工作流](.github/workflows/release.yml)，三个版本段均须为十进制数字。发布工作流先调用 CI 运行 Rust 测试，再构建 Linux/amd64 镜像，校验镜像版本和配置，并运行 MySQL 8.4 冒烟测试和 MySQL 26.10 实库用例。
 
-测试通过后，发布任务将同一镜像推送到 GHCR，使用完整 Git 标签并更新 `latest`。例如，发布 `v0.2.0` 会推送 `ghcr.io/tiyee/pikachu-rs:v0.2.0` 和 `ghcr.io/tiyee/pikachu-rs:latest`。只有推送任务申请 `packages: write` 权限。离线部署可下载同次运行的 `pikachu-rs-linux-amd64` 构件。
+测试通过后，发布任务将同一镜像推送到 GHCR，使用完整 Git 标签并更新 `latest`。例如，发布 `v1.0.0` 会推送 `ghcr.io/tiyee/pikachu-rs:v1.0.0` 和 `ghcr.io/tiyee/pikachu-rs:latest`。只有推送任务申请 `packages: write` 权限。离线部署可下载同次运行的 `pikachu-rs-linux-amd64` 构件。
 
 ### 离线部署
 
@@ -105,11 +105,11 @@ docker load -i pikachu-rs.tar
 PIKACHU_IMAGE=pikachu-rs:local docker compose up -d --no-build --pull never
 ```
 
-工作区交付的 0.2.0 归档带有版本标签，可以与旧镜像共存：
+加载本次发布的归档后，可给本地镜像加上版本标签，便于保留多个版本：
 
 ```sh
-docker load -i target/docker/pikachu-rs-0.2.0-linux-amd64.tar
-PIKACHU_IMAGE=pikachu-rs:0.2.0 docker compose up -d --no-build --pull never
+docker tag pikachu-rs:local pikachu-rs:v1.0.0
+PIKACHU_IMAGE=pikachu-rs:v1.0.0 docker compose up -d --no-build --pull never
 ```
 
 ## 从源码运行
