@@ -84,7 +84,9 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-日常开发时，可在 GitHub Actions 的 [CI 工作流](.github/workflows/ci.yml) 中选择 **Run workflow** 手动运行 Rust 测试。只有推送新的 `v主版本.次版本.补丁版本` 标签才会自动触发[发布工作流](.github/workflows/release.yml)，三个版本段均须为十进制数字。发布工作流先调用 CI 运行 Rust 测试，再构建 Linux/amd64 镜像，校验镜像版本和配置，并运行 MySQL 8.4 冒烟测试和 MySQL 26.10 实库用例。
+在 GitHub 的 **Releases** 页面选择该标签，点击 **Publish release** 触发[发布工作流](.github/workflows/release.yml)。仅推送标签或保存草稿不会触发发布。工作流使用 Release 对应的 Git 标签作为镜像版本，格式为 `v主版本.次版本.补丁版本`，三个版本段均须为十进制数字。
+
+发布工作流先调用 [CI 工作流](.github/workflows/ci.yml) 运行 Rust 测试，再构建 Linux/amd64 镜像，校验镜像版本和配置，并运行 MySQL 8.4 冒烟测试和 MySQL 26.10 实库用例。日常开发时，可在 GitHub Actions 的 CI 工作流中选择 **Run workflow** 手动运行 Rust 测试。
 
 测试通过后，发布任务将同一镜像推送到 GHCR，使用完整 Git 标签并更新 `latest`。例如，发布 `v1.0.0` 会推送 `ghcr.io/tiyee/pikachu-rs:v1.0.0` 和 `ghcr.io/tiyee/pikachu-rs:latest`。只有推送任务申请 `packages: write` 权限。离线部署可下载同次运行的 `pikachu-rs-linux-amd64` 构件。
 
