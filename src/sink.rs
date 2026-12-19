@@ -225,6 +225,7 @@ fn payload(change: &OwnedChange) -> Result<Value> {
         PrimaryKey::Unsigned(value) => Value::from(*value),
         PrimaryKey::Text(value) => Value::from(value.as_ref()),
         PrimaryKey::Decimal(value) => Value::from(value.as_str()),
+        PrimaryKey::Composite(_) => bail!("webhooks require a single-column primary key"),
     };
     let mut body = json!({
         "event": change.operation,

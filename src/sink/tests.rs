@@ -37,6 +37,7 @@ fn change(operation: Operation, row_images: &[u8]) -> OwnedChange {
         schema: "app".into(),
         table: "users".into(),
         columns,
+        primary_key_order: vec![],
     }])
     .unwrap();
     // Three MYSQL_TYPE_LONG columns, zero type metadata bytes, final two nullable.

@@ -3,13 +3,14 @@ use std::{
     sync::{atomic::Ordering, Arc},
 };
 
-use anyhow::{bail, Context, Result};
+use anyhow::{bail, ensure, Context, Result};
 use mysql_canal::{
     config::{Config, ReplicationConfig, RowImageMode, SourceConfig, WhitelistTable},
     engine::Processor,
     protocol::mysql::version::VersionRegistry,
     sink::TransactionSink,
     source::{MysqlSource, SourcePlugin},
+    TableMeta,
 };
 
 use crate::{
@@ -50,11 +51,28 @@ fn source_config(db: &DatabaseConfig, tasks: &[Task]) -> Result<Config> {
     Ok(config)
 }
 
+// Canal 3 accepts composite keys, but the webhook contract requires a scalar primary_id.
+fn check_primary_keys(tables: &[TableMeta]) -> Result<()> {
+    for table in tables {
+        let count = table
+            .columns
+            .iter()
+            .filter(|column| column.primary_key)
+            .count();
+        ensure!(
+            count == 1,
+            "{}.{} requires exactly one primary-key column; found {count}",
+            table.schema,
+            table.table
+        );
+    }
+    Ok(())
+}
+
 pub fn check(db: &DatabaseConfig, tasks: &[Task]) -> Result<()> {
     let config = source_config(db, tasks)?;
     let mut session = MysqlSource.connect(&config, &VersionRegistry::default())?;
-    session.load_tables(&config)?;
-    Ok(())
+    check_primary_keys(&session.load_tables(&config)?)
 }
 
 pub fn run(
@@ -75,6 +93,7 @@ pub fn run(
     let state = session
         .initialize(&db.database, &config)
         .context("capture current MySQL binlog position")?;
+    check_primary_keys(&state.tables)?;
     eprintln!(
         "subscribing to {} from current position {}:{} (MINIMAL)",
         db.database, state.file, state.position

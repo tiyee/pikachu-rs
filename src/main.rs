@@ -205,6 +205,8 @@ fn execute() -> Result<()> {
 }
 
 fn main() -> ExitCode {
+    // MySQL enables ring and ureq enables AWS-LC. Select one before either client uses TLS.
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     match execute() {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {

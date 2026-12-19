@@ -81,7 +81,7 @@ def _wrong_row_image(env):
         env.sql("SET GLOBAL binlog_row_image='MINIMAL'")
 
 
-def _invalid_key(env, table, definitions, count):
+def _invalid_key(env, table, definitions, expected):
     # 8.0.30+ can synthesize a primary key at CREATE time. Disable this in
     # the fixture session so the test is independent of the server default.
     options = ""
@@ -89,7 +89,7 @@ def _invalid_key(env, table, definitions, count):
         options = "SET SESSION sql_generate_invisible_primary_key=OFF;"
     env.sql(f"{options} CREATE TABLE cdc_matrix.{table}({definitions}) ENGINE=InnoDB")
     env.spawn(table=table)
-    _must_fail(env, f"cdc_matrix.{table} requires exactly one primary-key column; found {count}")
+    _must_fail(env, f"cdc_matrix.{table} {expected}")
 
 
 def _transaction_limit(env):
@@ -127,7 +127,9 @@ def run_boundaries(env):
         name = "ddl_create_other_schema" if operation == "CREATE" else f"ddl_{operation.lower()}"
         probe(name, _ddl, operation)
     probe("reject_full_row_image", _wrong_row_image)
-    probe("reject_missing_primary_key", _invalid_key, "boundary_no_key", "id INT UNIQUE", 0)
-    probe("reject_composite_primary_key", _invalid_key, "boundary_compound", "a INT,b INT, PRIMARY KEY(a,b)", 2)
+    probe("reject_missing_primary_key", _invalid_key, "boundary_no_key", "id INT UNIQUE",
+          "requires a primary key")
+    probe("reject_composite_primary_key", _invalid_key, "boundary_compound", "a INT,b INT, PRIMARY KEY(a,b)",
+          "requires exactly one primary-key column; found 2")
     probe("reject_oversized_transaction_atomically", _transaction_limit)
     return results

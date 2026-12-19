@@ -1,4 +1,15 @@
-# MySQL 兼容性实测 · pikachu-rs 0.2.0
+# MySQL 兼容性实测 · pikachu-rs
+
+## mysql-canal 3.0.1 与 mysql-replication 3.0.1 升级回归
+
+2026-12-19，从升级依赖后的工作区源码构建 Linux/amd64 镜像。全部 9 条默认发行系列各测一个版本，另对 MySQL 26.10.0 关闭 GTID 和校验和复测。10 组配置均采用 ROW 和 MINIMAL，**350 项通过，0 项跳过**。[逐项结果与镜像摘要](mysql-compatibility-results-3.0.1.json)
+
+| MySQL 版本 | GTID | 校验和 | 通过 |
+| --- | --- | --- | ---: |
+| 5.7.44、8.0.46、8.1.0、8.2.0、8.3.0、8.4.13、9.0.1、9.7.4、26.10.0 | ON | CRC32 | 315/315 |
+| 26.10.0 | OFF | NONE | 35/35 |
+
+回归覆盖保存点回滚、跳过停机导入、主键更新和显式 NULL。为保持 webhook 的 `primary_id` 为单个值，服务继续在订阅前拒绝复合主键表。MySQL 8.4.13 另行通过 HTTP 冒烟测试，验证重试复用请求体和幂等键、耗尽重试后继续投递，以及重启跳过停机写入。
 
 ## mysql-canal 2.2.1 升级回归
 
@@ -40,15 +51,16 @@
 
 ## 复测
 
-在 Linux/amd64 Docker 主机运行以下命令。测试器启动独立网络和临时 MySQL，核对源库与回调后清理容器及数据卷。
+在 Linux/amd64 Docker 主机上从当前源码构建镜像，再选择要运行的测试。测试器启动独立网络和临时 MySQL，核对源库与回调后清理容器及数据卷。
 
 ```sh
-docker load -i target/docker/pikachu-rs-0.2.0-linux-amd64.tar
-# 单测新增系列
-python3 tests/mysql_matrix.py --image pikachu-rs:0.2.0 --versions 26.10.0 --output /tmp/mysql-26.json
-# 所有已注册系列，以及另一组 GTID、校验和设置
-python3 tests/mysql_matrix.py --image pikachu-rs:0.2.0 --output /tmp/mysql-series.json
-python3 tests/mysql_matrix.py --image pikachu-rs:0.2.0 --gtid OFF --checksum NONE \
+docker build -t pikachu-rs:matrix .
+# 仅测 MySQL 26.10
+python3 tests/mysql_matrix.py --image pikachu-rs:matrix --versions 26.10.0 --output /tmp/mysql-26.json
+# 每个已注册系列各测一个版本
+python3 tests/mysql_matrix.py --image pikachu-rs:matrix --output /tmp/mysql-series.json
+# 关闭 GTID 和校验和的补充测试
+python3 tests/mysql_matrix.py --image pikachu-rs:matrix --gtid OFF --checksum NONE \
   --versions 26.10.0 5.7.22 8.0.11 8.0.28 8.4.0 9.7.0 --output /tmp/mysql-patches.json
 ```
 
